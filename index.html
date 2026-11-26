@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ц.Сайнбаяр — Архитектор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, assured, a builder who finishes what he starts
+   IDEA: an architect's title block — thin rules, small labels, one big word
+   PICTURE: black-and-white portrait fading into the page, like the reference
+   COLOUR and TYPE: paper grey #efefec, graphite ink, one warm brass accent; Inter Tight 300 for the big word
+   LAYOUT: hero split word/portrait, then about, works, projects list, services, ventures, contact */
+:root{color-scheme:light dark;--bg:light-dark(#efefec,#141414);--ink:light-dark(#151515,#ededea);--mute:light-dark(#6b6b66,#9b9b95);--line:light-dark(#d4d4cf,#2c2c2a);--card:light-dark(#f8f8f6,#1c1c1b);--acc:light-dark(#9a6b2f,#d7a865)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0;border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:18px}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.cta{margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);min-height:min(88vh,820px);align-items:stretch}
+.rail{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 0;color:var(--mute);font-size:13px}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.rail i{flex:1;width:1px;background:var(--line);margin:18px 0}
+.word{display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.stats{display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;margin-bottom:clamp(40px,8vh,90px)}
+.stat b{display:block;font-weight:300;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em}
+.stat b sup{font-size:.45em;vertical-align:top;margin-right:2px}
+.stat small{color:var(--mute);font-size:13px}
+h1{font-weight:300;font-size:clamp(76px,11vw,168px);line-height:.92;letter-spacing:-.06em;margin:0}
+.sub{margin:22px 0 0;font-size:17px}
+.scroll{margin-top:auto;padding-top:48px;font-size:14px;color:var(--mute);text-decoration:none}
+.photo{position:relative;overflow:hidden;align-self:end;height:100%;min-height:520px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 62%,var(--bg)),linear-gradient(to right,var(--bg),transparent 14%)}
+h2{font-weight:400;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em;margin:0 0 28px;text-wrap:balance}
+.lbl{color:var(--mute);font-size:14px;margin:0 0 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.lead{font-size:clamp(18px,1.8vw,21px);line-height:1.55;margin:0 0 20px;max-width:62ch}
+p{max-width:68ch}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.roles li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.roles li:last-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.facts div{background:var(--bg);padding:18px}
+.facts b{display:block;font-weight:500}.facts small{color:var(--mute);font-size:13px}
+.gallery{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 24px}
+figure{margin:0}
+figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--card)}
+figure.tall img{aspect-ratio:auto;height:clamp(300px,40vw,520px)}
+.gallery figure:nth-child(n+3) img{aspect-ratio:auto;height:clamp(220px,26vw,340px)}
+figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:15px}
+figcaption span{color:var(--mute);white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:48px}
+th{text-align:left;font-weight:400;color:var(--mute);font-size:13px;padding:0 0 10px;border-bottom:1px solid var(--ink)}
+td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+td:first-child{color:var(--mute);width:3.5em;font-variant-numeric:tabular-nums}
+td.n{font-size:clamp(17px,1.8vw,20px)}
+td.y{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:hover td.n{color:var(--acc)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:12px}
+.svc div{border-top:1px solid var(--ink);padding-top:18px}
+.svc h3{font-weight:500;font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px;color:var(--mute);font-size:15px}
+.tools b{color:var(--ink);font-weight:500}
+.teg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,60px);background:var(--card);border:1px solid var(--line);padding:clamp(24px,4vw,48px);text-decoration:none;transition:border-color .3s}
+.teg:hover{border-color:var(--ink)}
+.teg h3{font-weight:300;font-size:clamp(44px,6vw,80px);letter-spacing:-.05em;line-height:1;margin:0}
+.teg p{margin:0 0 18px;font-size:17px}
+.teg .tag{font-size:14px;color:var(--acc)}
+@media(max-width:700px){.teg{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(44px,8vw,110px);font-weight:300;letter-spacing:-.05em;line-height:.95}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:40px}
+.rows a,.rows div{display:block;text-decoration:none;font-size:clamp(18px,2vw,22px);border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}
+.rows small{display:block;color:var(--mute);font-size:13px}
+.copy{margin-top:12px;font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer;border-radius:99px}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+footer{padding:28px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.rise{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rail{display:none}.two,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.word{padding:28px 0 0}.photo{order:-1;min-height:420px;height:420px;margin:0 calc(-1*max(4vw,16px))}.photo::after{background:linear-gradient(to bottom,transparent 55%,var(--bg))}.scroll{display:none}td:first-child{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Ц.Сайнбаяр</a>
+  <div class="links"><a href="#about">Миний тухай</a><a href="#works">Бүтээлүүд</a><a href="#services">Үйлчилгээ</a><a href="#ventures">teg.mn</a></div>
+  <a class="cta" href="#contact">Холбогдох ↗</a>
+</div></nav>
+
+<header id="top" class="wrap hero">
+  <div class="rail"><span>Архитектор</span><i></i><span>2011 оноос</span></div>
+  <div class="word">
+    <div class="stats">
+      <div class="stat"><b><sup>+</sup>11</b><small>жилийн туршлага</small></div>
+      <div class="stat"><b>12</b><small>хүлээлгэн өгсөн төсөл</small></div>
+      <div class="stat"><b>200</b><small>хүний баг удирдсан</small></div>
+    </div>
+    <h1>Сайн<br>уу</h1>
+    <p class="sub">— Би Цэнгэлийн Сайнбаяр, архитектор, төслийн менежер</p>
+    <a class="scroll" href="#about">Доош гүйлгэх ↓</a>
+  </div>
+  <div class="photo"><img src="img/portrait.webp" alt="Ц.Сайнбаярын хөрөг зураг"></div>
+</header>
+
+<section id="about" class="band"><div class="wrap two">
+  <div>
+    <p class="lbl">Миний тухай</p>
+    <h2>Зургаас эхлээд улсын комисс хүртэл</h2>
+  </div>
+  <div class="rise">
+    <p class="lead">2011 оноос хойш «ХанХур Холдинг» ХХК-д архитектороос эхлээд салбар компанийн захирал хүртэл шат дараатай өсөж, тогтвортой ажилласан.</p>
+    <p>Компанийн хэрэгжүүлсэн орон сууцны хороолол, цогцолборуудад голчлон зохион байгуулагчийн үүргээр оролцож, төсөл бүрийг эхлэлээс нь бүрэн дуусгаж, улсын комисст хүлээлгэн өгч, байнгын ашиглалтад оруулах хүртэлх ажлыг гүйцэтгэсэн. Талбайн бодит туршлага бол миний хамгийн том давуу тал.</p>
+    <ul class="roles">
+      <li>Архитектор</li><li>Менежер</li><li>Ашиглалтын албаны дарга</li><li>Хяналтын инженер</li><li>Төслийн менежер</li><li>Координатор</li><li>Зураг төслийн албаны дарга</li><li>Салбар компанийн захирал</li>
+    </ul>
+    <div class="facts">
+      <div><b>ХанХур Холдинг ХХК</b><small>2011.11 – 2023.05 · 11 жил 6 сар</small></div>
+      <div><b>ШУТИС · Архитектур</b><small>Бакалавр · 2006 – 2010</small></div>
+      <div><b>Улаанбаатар</b><small>Хан-Уул дүүрэг</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="works" class="band"><div class="wrap">
+  <p class="lbl">Бүтээлүүд</p>
+  <h2>Сонгосон ажлууд</h2>
+  <div class="gallery rise">
+    <figure class="tall"><img src="img/exterior.webp" alt="Голден Будда цогцолбор" loading="lazy"><figcaption>Голден Будда цогцолбор<span>2019 · Зайсан</span></figcaption></figure>
+    <figure class="tall"><img src="img/sevenstar.webp" alt="Сэвен Стар цогцолбор" loading="lazy" style="object-position:50% 20%"><figcaption>Сэвен Стар цогцолбор<span>2019–2023 · Зайсан</span></figcaption></figure>
+    <figure><img src="img/sunnyvista.webp" alt="Санни Виста цогцолбор" loading="lazy"><figcaption>Санни Виста цогцолбор<span>2020–2023 · Зайсан</span></figcaption></figure>
+    <figure><img src="img/gerelt.webp" alt="Гэрэлт хотхон" loading="lazy"><figcaption>Гэрэлт хотхон<span>2013 · Зайсан</span></figcaption></figure>
+  </div>
+  <table>
+    <thead><tr><th>№</th><th>Төсөл</th><th>Байршил</th><th style="text-align:right">Он</th></tr></thead>
+    <tbody id="plist"></tbody>
+  </table>
+</div></section>
+
+<section id="services" class="band"><div class="wrap">
+  <p class="lbl">Үйлчилгээ</p>
+  <h2>Юугаар туслах вэ</h2>
+  <div class="svc">
+    <div><h3>Төслийн менежмент</h3><p>Хуваарь, төсөв, гүйцэтгэгчдийн уялдааг нэг гараас удирдаж, төслийг хугацаанд нь дуусгах.</p></div>
+    <div><h3>Зураг төслийн удирдлага</h3><p>Архитектур, инженерийн зургийн стратеги, шалгалт, баримт бичгийн бүрдүүлэлт.</p></div>
+    <div><h3>Барилгын зохион байгуулалт ба хяналт</h3><p>Талбайн ажлын дараалал, материал, чанар, барилгын дүрэм стандартын хяналт.</p></div>
+    <div><h3>Улсын комисст хүлээлгэн өгөх</h3><p>Ашиглалтад оруулах хүртэлх бичиг баримт, зөвшөөрлийн бүх шат.</p></div>
+  </div>
+  <div class="tools"><b>Хэрэгслүүд:</b><span>AutoCAD</span><span>Microsoft Project</span><span>SketchUp</span><span>Excel</span><span>Photoshop</span><span>Illustrator</span><span>Generative AI</span></div>
+</div></section>
+
+<section id="ventures" class="band"><div class="wrap">
+  <p class="lbl">Өөрийн төслүүд</p>
+  <h2>Архитектурын мэдлэгийг бизнес болгох</h2>
+  <a class="teg" href="https://teg.mn">
+    <div><p class="lbl">Үүсгэн байгуулагч</p><h3>teg.mn</h3></div>
+    <div><p>Анх удаа барилга бариулж буй захиалагчдад зөвшөөрөл авах, зураг төсөл, гүйцэтгэл, хүлээн авалтын үйл явцыг алхам алхмаар зааварладаг вэб апп. Талбай дээр олон жил хуримтлуулсан туршлагаа хүн бүрт хүртээмжтэй болгох зорилготой.</p><span class="tag">Хэвийн ажиллагаатай вэб апп · teg.mn ↗</span></div>
+  </a>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+  <p class="lbl">Холбоо барих</p>
+  <h2>Хамтран<br>ажиллая</h2>
+  <div class="rows">
+    <a href="tel:+97699014561"><small>Утас</small>9901 4561</a>
+    <div><small>Имэйл</small>tsengel.sainbayar.work@gmail.com<br><button class="copy" id="cp" type="button">Имэйл хуулах</button></div>
+    <div><small>Байршил</small>Улаанбаатар, Монгол</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Цэнгэлийн Сайнбаяр</div></footer>
+
+<script>
+{
+const P=[["Гэрэлт хотхон","Зайсан","2013"],["Залуус хороолол","5 шар","2014"],["Залуус 2 хотхон","21-р хороолол","2015"],["Очир 1 хотхон","Сансар","2015"],["Очир 2 хотхон","1-р хороолол","2016"],["Очир 3 хотхон","1-р хороолол","2016"],["Энхжин хотхон","Зайсан","2018"],["Голден Будда цогцолбор","Зайсан","2019"],["Сэвен Стар цогцолбор","Зайсан","2019–2023"],["Санни Виста цогцолбор","Зайсан","2020–2023"],["Уорлд Стандарт Сити цогцолбор хороолол","Зайсан","2022–2023"],["Галакси Тауэр цогцолбор","Зайсан","2022–2023"]];
+document.getElementById('plist').innerHTML=P.map((p,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td class="n">${p[0]}</td><td>${p[1]}</td><td class="y">${p[2]}</td></tr>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('tsengel.sainbayar.work@gmail.com');b.textContent='Хуулагдлаа ✓'}catch(e){b.textContent='Гараар хуулна уу'}});
+}
+</script>
+</body>
+</html>
